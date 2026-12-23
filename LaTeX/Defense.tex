@@ -1,0 +1,91 @@
+\documentclass{article}
+\usepackage[paperwidth=320mm,paperheight=180mm,left=19mm,right=19mm,top=13mm,bottom=12mm]{geometry}
+\usepackage{fontspec,xcolor,graphicx,tabularx}
+\setmainfont{PTS55F.ttf}[Path=fonts/,BoldFont=PTS75F.ttf]
+\newfontfamily\pt{PTF55F.ttf}[Path=fonts/,BoldFont=PTF75F.ttf]
+\pagestyle{empty}
+\definecolor{pine}{HTML}{123F35}
+\definecolor{ochre}{HTML}{91531B}
+\newcommand{\slide}[2]{\clearpage\color{pine}{\fontsize{15}{18}\selectfont\bfseries AgroVista\quad /\quad #1\hfill\thepage\ / 9\par}
+\vspace{9mm}{\pt\fontsize{31}{37}\selectfont #2\par}\vspace{8mm}}
+\newcommand{\num}[1]{{\color{ochre}\bfseries\fontsize{36}{42}\selectfont #1\par}}
+\begin{document}
+\raggedright\fontsize{21}{28}\selectfont
+\slide{КУРСОВОЙ ПРОЕКТ}{Разработка кроссплатформенного приложения для сценарного прогнозирования финансовых результатов агроэкотуризма}
+\vfill
+\includegraphics[height=25mm]{tim-logo.png}\hspace{8mm}\begin{minipage}[b]{.8\linewidth}
+\textbf{Самохина Вероника Валерьевна}\\
+ИСИТ, 2 курс. Большие данные и машинное обучение\\
+Руководитель проекта В. А. Калитвин\\[2mm]
+{\fontsize{16}{20}\selectfont кандидат физико-математических наук (2003),\\
+доцент кафедры статистики и кибернетики\par}
+\end{minipage}\par\vfill
+РГАУ -- МСХА имени К. А. Тимирязева\hfill Москва, 2026
+\slide{ЗАДАЧА}{Что открыть вместе с экскурсиями по саду?}
+\begin{minipage}[c]{.44\linewidth}
+\num{750 тысяч рублей}
+Доступно до начала сезона.\par\bigskip
+На маршрут потребуется 350 тысяч, на кафе ещё 220 тысяч, на магазин 90 тысяч рублей.
+\end{minipage}\hfill\begin{minipage}{.49\linewidth}
+\includegraphics[width=\linewidth]{screen1170_0.png}
+\end{minipage}
+\vfill
+Хватит ли денег до начала летнего сезона?
+\slide{КОНСТРУКТОР}{Пользователь выбирает, откуда приходят клиенты}
+\begin{minipage}[c]{.72\linewidth}
+\textbf{Собственный спрос}\par
+Экскурсии, производство, подписка или любой другой вид деятельности со своим объёмом продаж.\par\bigskip
+\textbf{Связанные продажи}\par
+В примере обед покупают 45\,\% гостей сада, а набор продуктов покупают 25\,\%. Один гость может купить и то и другое.
+\end{minipage}\hfill
+\begin{minipage}{.21\linewidth}\centering\includegraphics[height=103mm]{screen390_0.png}\end{minipage}
+\slide{МОДЕЛЬ}{Летом продажи ограничивает вместимость}
+\begingroup\renewcommand{\arraystretch}{1.25}\setlength{\arrayrulewidth}{.7pt}
+\setlength{\tabcolsep}{12pt}
+\begin{tabularx}{\linewidth}{|X|r|r|r|}
+\hline Июль & Спрос & Лимит & Продажи\\ \hline
+Экскурсии, билеты &640&500&500\\ \hline
+Кафе, обеды &225&180&180\\ \hline
+Магазин, наборы &125&110&110\\ \hline
+\end{tabularx}\endgroup\par\vfill
+\num{233\,200 рублей}
+Операционный результат июля. Спрос кафе и магазина рассчитан от 500 обслуженных гостей.
+\slide{РЕАЛИЗАЦИЯ}{Как работает AgroVista}
+\begin{minipage}{.54\linewidth}\includegraphics[width=\linewidth]{choice.png}\end{minipage}\hfill
+\begin{minipage}{.42\linewidth}
+\textbf{Python и Qt} создают локальное настольное приложение.\par\medskip
+\textbf{SQLite} хранит версии проекта.\par\medskip
+\textbf{Полный перебор} сравнивает сочетания до 12 направлений с учётом бюджета и источников продаж.
+\end{minipage}
+\slide{СРАВНЕНИЕ}{Выбор зависит от финансовой цели}
+\begin{minipage}{.6\linewidth}\includegraphics[width=\linewidth]{variants.pdf}\end{minipage}\hfill\begin{minipage}{.37\linewidth}
+\num{1\,410\,160 ₽}
+Максимум операционного результата дают все три направления.\par\medskip
+\num{682\,381 ₽}
+Максимум NPV за год дают экскурсии с магазином.
+\end{minipage}
+\vfill
+Расчёт при ставке 12\,\% годовых без остаточной стоимости оборудования.
+\slide{ЛИКВИДНОСТЬ}{При спаде денег не хватает уже в феврале}
+\begin{minipage}{.61\linewidth}\includegraphics[width=\linewidth]{cash.pdf}\end{minipage}\hfill\begin{minipage}{.35\linewidth}
+\num{91\,148 ₽}
+Максимальная нехватка денег к концу марта.\par\medskip
+Год в целом даёт положительный результат в размере 279\,940 руб.
+\end{minipage}\vfill
+Сценарий спада предполагает снижение спроса на 30\,\%, цен на 5\,\% и рост затрат на единицу на 15\,\%.
+\slide{ЧУВСТВИТЕЛЬНОСТЬ}{Когда кафе увеличивает NPV первого года?}
+\begingroup\renewcommand{\arraystretch}{1.25}\setlength{\arrayrulewidth}{.7pt}
+\setlength{\tabcolsep}{12pt}
+\begin{tabularx}{\linewidth}{|X|r|r|r|}
+\hline Условие & План & Порог & Прирост NPV на пороге\\ \hline
+Цена обеда &650 ₽&664 ₽&499 ₽\\ \hline
+Доля покупателей &45\,\%&49\,\%&1\,116 ₽\\ \hline
+Лимит обедов в месяц &180&193&624 ₽\\ \hline
+\end{tabularx}\endgroup\par\vfill
+В каждом опыте менялся один параметр. Даже небольшие дополнительные расходы или отказ нескольких гостей от покупки могут изменить вывод.
+\slide{ВЫВОДЫ}{При плановом спросе я бы начала с экскурсий и магазина}
+\num{21\,281 ₽}
+Таково преимущество этого варианта по приведённой стоимости за первый год перед одновременным запуском всех трёх направлений. При росте спроса выгоднее полный состав.\par\bigskip
+Для решения об открытии кафе стоит проверить долю покупателей, стоимость оснащения и спрос при цене 664 рубля.\par\vfill
+{\fontsize{16}{20}\selectfont Выполнены 30 тестов модели и обработки данных и проверка интерфейса Qt в Linux. Все суммы относятся к учебному проекту.}
+\end{document}

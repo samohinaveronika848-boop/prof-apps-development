@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "name": "Яблоневый сад",
+  "overhead": 45000,
+  "reserve": 750000,
+  "rate": 12,
+  "season": [
+    40,
+    45,
+    65,
+    90,
+    120,
+    145,
+    160,
+    150,
+    115,
+    85,
+    50,
+    45
+  ],
+  "custom": [
+    90,
+    100,
+    110
+  ],
+  "items": [
+    {
+      "name": "Экскурсии",
+      "unit": "билет",
+      "volume": 400,
+      "limit": 500,
+      "price": 700,
+      "cost": 140,
+      "fixed": 65000,
+      "capital": 350000,
+      "id": 1,
+      "parent": 0,
+      "share": 30,
+      "start": 1,
+      "end": 12,
+      "enabled": true,
+      "seasonal": true
+    },
+    {
+      "name": "Фермерское кафе",
+      "unit": "обед",
+      "volume": 120,
+      "limit": 180,
+      "price": 650,
+      "cost": 290,
+      "fixed": 32000,
+      "capital": 220000,
+      "id": 2,
+      "parent": 1,
+      "share": 45,
+      "start": 1,
+      "end": 12,
+      "enabled": true,
+      "seasonal": true
+    },
+    {
+      "name": "Магазин продуктов",
+      "unit": "набор",
+      "volume": 90,
+      "limit": 110,
+      "price": 950,
+      "cost": 510,
+      "fixed": 18000,
+      "capital": 90000,
+      "id": 3,
+      "parent": 1,
+      "share": 25,
+      "start": 1,
+      "end": 12,
+      "enabled": true,
+      "seasonal": true
+    }
+  ]
+}

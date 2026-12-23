@@ -1,0 +1,35 @@
+test_bad_header (test_actuals.CheckActuals.test_bad_header) ... ok
+test_duplicate (test_actuals.CheckActuals.test_duplicate) ... ok
+test_fraction (test_actuals.CheckActuals.test_fraction) ... ok
+test_invalid (test_actuals.CheckActuals.test_invalid) ... ok
+test_oversize (test_actuals.CheckActuals.test_oversize) ... ok
+test_partial (test_actuals.CheckActuals.test_partial) ... ok
+test_template (test_actuals.CheckActuals.test_template) ... ok
+test_base (test_model.Cases.test_base) ... ok
+test_bounds (test_model.Cases.test_bounds) ... ok
+test_chain (test_model.Cases.test_chain) ... ok
+test_choice (test_model.Cases.test_choice) ... ok
+test_csv_json (test_model.Cases.test_csv_json) ... ok
+test_custom_identity (test_model.Cases.test_custom_identity) ... ok
+test_cycle (test_model.Cases.test_cycle) ... ok
+test_deletion (test_model.Cases.test_deletion) ... ok
+test_discount (test_model.Cases.test_discount) ... ok
+test_empty (test_model.Cases.test_empty) ... ok
+test_equations (test_model.Cases.test_equations) ... ok
+test_gap (test_model.Cases.test_gap) ... ok
+test_growth (test_model.Cases.test_growth) ... ok
+test_inactive_parent (test_model.Cases.test_inactive_parent) ... ok
+test_initial_gap (test_model.Cases.test_initial_gap) ... ok
+test_limit_before_link (test_model.Cases.test_limit_before_link) ... ok
+test_liquidity (test_model.Cases.test_liquidity) ... ok
+test_month (test_model.Cases.test_month) ... ok
+test_negative_margin (test_model.Cases.test_negative_margin) ... ok
+test_rounding (test_model.Cases.test_rounding) ... ok
+test_switch (test_model.Cases.test_switch) ... ok
+test_too_little (test_model.Cases.test_too_little) ... ok
+test_zero_rate (test_model.Cases.test_zero_rate) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.075s
+
+OK

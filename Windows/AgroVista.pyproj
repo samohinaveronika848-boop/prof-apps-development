@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{E70504CE-CF87-42F8-B269-87DBAB39C2F6}</ProjectGuid>
+    <ProjectHome>.</ProjectHome>
+    <StartupFile>app\main.py</StartupFile>
+    <SearchPath>app</SearchPath>
+    <WorkingDirectory>.</WorkingDirectory>
+    <OutputPath>.</OutputPath>
+    <Name>AgroVista</Name>
+    <RootNamespace>AgroVista</RootNamespace>
+    <LaunchProvider>Standard Python launcher</LaunchProvider>
+    <InterpreterId Condition="Exists('.venv\Scripts\python.exe')">MSBuild|.venv|$(MSBuildProjectFullPath)</InterpreterId>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <DebugSymbols>true</DebugSymbols>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+  <ItemGroup>
+    <Interpreter Include=".venv\">
+      <Id>.venv</Id>
+      <Description>AgroVista (.venv)</Description>
+      <InterpreterPath>Scripts\python.exe</InterpreterPath>
+      <WindowsInterpreterPath>Scripts\pythonw.exe</WindowsInterpreterPath>
+      <PathEnvironmentVariable>PYTHONPATH</PathEnvironmentVariable>
+      <Architecture>X64</Architecture>
+    </Interpreter>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Build-Windows.bat" />
+    <Content Include="Install-Windows.bat" />
+    <Content Include="Open-VisualStudio.bat" />
+    <Content Include="README.md" />
+    <Content Include="Start-Windows.bat" />
+    <Content Include="Start.command" />
+    <Folder Include="app\" />
+    <Content Include="app\AgroVista.ico" />
+    <Content Include="app\PTF75F.ttf" />
+    <Content Include="app\PTF76F.ttf" />
+    <Compile Include="app\actuals.py" />
+    <Compile Include="app\actuals_view.py" />
+    <Content Include="app\brand.png" />
+    <Compile Include="app\main.py" />
+    <Compile Include="app\model.py" />
+    <Content Include="app\tiles.png" />
+    <Content Include="app\valley.png" />
+    <Content Include="app\views.png" />
+    <Folder Include="docs\" />
+    <Content Include="docs\AgroVista-Report.png" />
+    <Content Include="docs\review.txt" />
+    <Content Include="docs\tests.txt" />
+    <Folder Include="examples\" />
+    <Content Include="examples\Actuals.csv" />
+    <Content Include="examples\Apiary.json" />
+    <Content Include="examples\Cheese.json" />
+    <Content Include="examples\Orchard.json" />
+    <Content Include="examples\Stay.json" />
+    <Content Include="requirements.txt" />
+    <Folder Include="tests\" />
+    <Compile Include="tests\gui.py" />
+    <Compile Include="tests\review_gui.py" />
+    <Compile Include="tests\test_actuals.py" />
+    <Compile Include="tests\test_model.py" />
+  </ItemGroup>
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Python Tools\Microsoft.PythonTools.targets" />
+</Project>

@@ -1,0 +1,3 @@
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+Plan/actual OK [Decimal('11800'), Decimal('5480'), Decimal('5240'), Decimal('-3120'), Decimal('-4320'), Decimal('-21000')] filtered 3
